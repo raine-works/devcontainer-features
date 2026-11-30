@@ -1,6 +1,6 @@
 {
     "pinned": {
-        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu@sha256:e15941f70f26542ef9b0ef4bb64f88b8ecdfe8c3372e730ab6e405792805e742",
         "features": {
             "node": {
                 "nodeVersion": "22.11.0",
@@ -9,7 +9,7 @@
         }
     },
     "major": {
-        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu@sha256:e15941f70f26542ef9b0ef4bb64f88b8ecdfe8c3372e730ab6e405792805e742",
         "features": {
             "node": {
                 "nodeVersion": "20",
@@ -18,7 +18,7 @@
         }
     },
     "all": {
-        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu@sha256:e15941f70f26542ef9b0ef4bb64f88b8ecdfe8c3372e730ab6e405792805e742",
         "features": {
             "node": {
                 "nodeVersion": "22.11.0",
@@ -29,7 +29,7 @@
         }
     },
     "yarn-classic": {
-        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu@sha256:e15941f70f26542ef9b0ef4bb64f88b8ecdfe8c3372e730ab6e405792805e742",
         "features": {
             "node": {
                 "nodeVersion": "22.11.0",
@@ -39,7 +39,7 @@
         }
     },
     "none": {
-        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu@sha256:e15941f70f26542ef9b0ef4bb64f88b8ecdfe8c3372e730ab6e405792805e742",
         "features": {
             "node": {
                 "nodeVersion": "22.11.0",
