@@ -15,6 +15,26 @@ YARN_VERSION="${YARN:-none}"
 BUN_VERSION="${BUN:-none}"
 DIST_URL="https://nodejs.org/dist"
 
+# Check the options before installing or downloading anything, so a bad value
+# fails fast and leaves the image untouched.
+#
+# nodeVersion is "lts", "latest", a one or two digit major, or an exact X.Y.Z
+# (with an optional leading "v"). The resolved version is checked again below.
+if ! [[ "${NODE_VERSION}" =~ ^(lts|latest|[0-9]{1,2}|v?[0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+    echo "Invalid nodeVersion '${NODE_VERSION}'" >&2
+    exit 1
+fi
+
+# Each manager option is "none" (skip), "latest", or a version. The values are
+# user input that ends up on an npm command line, so restrict them to a safe
+# character set before use.
+for option in "${PNPM_VERSION}" "${YARN_VERSION}" "${BUN_VERSION}"; do
+    if ! [[ "${option}" =~ ^[A-Za-z0-9._-]+$ ]]; then
+        echo "Invalid package manager version '${option}'" >&2
+        exit 1
+    fi
+done
+
 # Debian/Ubuntu only: install curl, certificates, xz (the tarball is .tar.xz)
 # and libatomic (the node binary links it; bare debian and ubuntu images don't
 # ship it) when missing, so base images that already have them are left untouched.
@@ -95,16 +115,6 @@ grep " ${TARBALL}\$" SHASUMS256.txt | sha256sum -c -
 # Extract into /usr/local so node, npm and npx land on PATH for every user.
 tar -xJf "${TARBALL}" -C /usr/local --strip-components=1 --no-same-owner \
     --exclude='CHANGELOG.md' --exclude='LICENSE' --exclude='README.md'
-
-# Each manager option is "none" (skip), "latest", or a version. The values are
-# user input that ends up on an npm command line, so restrict them to a safe
-# character set before use.
-for option in "${PNPM_VERSION}" "${YARN_VERSION}" "${BUN_VERSION}"; do
-    if ! [[ "${option}" =~ ^[A-Za-z0-9._-]+$ ]]; then
-        echo "Invalid package manager version '${option}'" >&2
-        exit 1
-    fi
-done
 
 packages=()
 
