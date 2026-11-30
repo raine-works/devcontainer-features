@@ -14,13 +14,17 @@ The `node` feature supports x86_64 and aarch64 (arm64) only. Bun and Deno do not
 
 The `node` binary needs `libatomic1`, which bare `debian:latest` and `ubuntu:latest` images don’t include. Since `node` 1.0.1 the feature installs it when it’s missing; on 1.0.0, use `ghcr.io/raine-works/devcontainer-features/node:1` to get the fix, or install `libatomic1` in the image first.
 
+## `Invalid nodeVersion '…'`
+
+The `nodeVersion` value is not `lts`, `latest`, a one or two digit major such as `22`, or a full version such as `22.11.0` (a leading `v` is allowed). Values like `22.11` are not accepted. Since `node` 1.0.2 the feature rejects it before installing anything.
+
 ## `Could not resolve Node.js version from '…'`
 
-The `nodeVersion` value could not be turned into an exact `X.Y.Z` version. Check that it is `lts`, `latest`, a one or two digit major such as `22`, or a full version such as `22.11.0`. Values like `22.11` are not accepted. A nonexistent major (such as `99`) resolves to nothing and fails the same way.
+The `nodeVersion` value could not be turned into an exact `X.Y.Z` version. A nonexistent major (such as `99`) resolves to nothing and fails this way. On `node` 1.0.1 and earlier, a malformed value such as `22.11` also fails here, after the prerequisites are installed.
 
 ## `Invalid package manager version '…'`
 
-A `pnpm`, `yarn` or `bun` value contains characters other than letters, digits, `.`, `_` and `-`. Use `none`, `latest`, or a plain version.
+A `pnpm`, `yarn` or `bun` value contains characters other than letters, digits, `.`, `_` and `-`. Use `none`, `latest`, or a plain version. Since `node` 1.0.2 the feature rejects it before installing anything.
 
 ## A checksum failure
 
