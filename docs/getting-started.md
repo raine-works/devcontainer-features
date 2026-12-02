@@ -37,7 +37,7 @@ Each feature has an option that selects the version of the tool it installs. Lea
 - Network access during the image build, because the tools are downloaded from their upstream sites.
 - For the `node` feature, an x86_64 or arm64 machine. See [Troubleshooting](troubleshooting.md) if a build fails.
 
-The features are tested against `debian:latest`, `ubuntu:latest` and `mcr.microsoft.com/devcontainers/base:ubuntu`.
+The features are tested against `debian:13`, `ubuntu:26.04` and `mcr.microsoft.com/devcontainers/base:ubuntu`.
 
 ## Where the tools end up
 
