@@ -8,7 +8,7 @@ The features need a Debian or Ubuntu based image, because they use `apt-get` to 
 
 ## `Unsupported architecture`
 
-The `node` feature supports x86_64 and aarch64 (arm64) only. Bun and Deno do not check the architecture themselves; support is up to their installers.
+Every feature supports x86_64 and aarch64 (arm64) only. Since `bun` and `deno` 1.0.2 they stop with this error before installing or downloading anything; earlier versions left the check to the upstream installers.
 
 ## `libatomic.so.1: cannot open shared object file`
 
@@ -28,7 +28,7 @@ A `pnpm`, `yarn` or `bun` value contains characters other than letters, digits, 
 
 ## A checksum failure
 
-`sha256sum -c` prints `FAILED` when the downloaded Node.js tarball does not match the published checksum. Retry the build. If it persists, the download is being altered or truncated, for example by a proxy.
+`sha256sum -c` prints `FAILED` when the downloaded Node.js tarball, or Bun or Deno archive, does not match the published checksum. Retry the build. If it persists, the download is being altered or truncated, for example by a proxy. `no properly formatted checksum lines found` means the checksum file had no entry for the archive.
 
 ## `Invalid version '…'`
 
@@ -36,12 +36,16 @@ The Bun or Deno `version` value is neither `latest` nor a bare `X.Y.Z` release. 
 
 ## Pinned version not found
 
-For Bun, Deno and an exact Node.js version, a version that does not exist makes the download fail (`curl -f` exits with an error). Give a bare version such as `1.2.0`, without a prefix, for Bun and Deno.
+For Bun, Deno and an exact Node.js version, a version that does not exist makes the download fail (`curl -f` exits with an error). Give a bare version such as `1.2.0`, without a prefix, for Bun and Deno. A Deno release that doesn’t publish a `.sha256sum` file beside its archive fails the same way, since the feature won’t install an archive it can’t verify.
+
+## `Could not resolve the latest Bun version` / `Deno version`
+
+The GitHub `releases/latest` redirect didn’t lead to a release tag, for example because GitHub was unreachable or rate limited the request. Retry the build, or pin an exact `version`.
 
 ## `pnpm add -g` fails
 
 Run `pnpm setup` first so pnpm has a global bin directory.
 
-## An upstream installer changed
+## An upstream release layout changed
 
-The Bun and Deno installers are fetched at build time. If their install script changes, a build can break without any change here. The scheduled weekly CI run exists to catch this, so check its results in the repository’s Actions tab.
+The Bun and Deno features download release archives by name from GitHub (`bun-linux-<arch>.zip`, `deno-<target>.zip`). If upstream renames them or changes what’s inside, a build can break without any change here. The scheduled weekly CI run exists to catch this, so check its results in the repository’s Actions tab.
