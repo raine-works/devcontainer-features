@@ -29,6 +29,6 @@ The `bun` and `deno` features download the release archive from the project’s 
 - **Bun**: `bun-linux-<arch>.zip` and `SHASUMS256.txt` from the `bun-v<version>` release. The archive’s line is picked out of `SHASUMS256.txt` and checked with `sha256sum -c`.
 - **Deno**: `deno-<target>.zip` and `deno-<target>.zip.sha256sum` from the `v<version>` release. The hash in the `.sha256sum` file is checked against the archive with `sha256sum -c`.
 
-As with Node.js, a mismatch, a missing entry or a missing checksum file fails the build before anything is extracted. The checksums come from the same GitHub release as the archives, so this guards against corrupt, truncated or altered downloads, not against a compromised release. Neither feature checks a signature (Bun also publishes `SHASUMS256.txt.asc`; it isn’t checked).
+As with Node.js, a mismatch, a missing entry or a missing checksum file fails the build before anything is extracted. Deno 2.0.0, for one, publishes no `.sha256sum` file, so the `deno` feature can't install it. The checksums come from the same GitHub release as the archives, so this guards against corrupt, truncated or altered downloads, not against a compromised release. Neither feature checks a signature (Bun also publishes `SHASUMS256.txt.asc`; it isn’t checked).
 
 Before `bun` and `deno` 1.0.2, the features ran the upstream installers (`https://bun.sh/install`, `https://deno.land/install.sh`), which don’t check a checksum.

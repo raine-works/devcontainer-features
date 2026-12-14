@@ -46,7 +46,7 @@ A scenario can only assert that a build succeeds, so `test/invalid-version.sh` c
 | Feature | Scenarios |
 | :--- | :--- |
 | `bun` | `1.0.0`, `1.2.0` |
-| `deno` | `2.0.0`, `2.1.7` |
+| `deno` | `2.1.7`, `2.2.0` |
 | `node` | `pinned`, `major`, `all`, `yarn-classic`, `none` |
 
 When you add an option or change behavior, add or adjust a scenario and its assertions.
