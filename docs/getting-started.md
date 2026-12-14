@@ -35,7 +35,7 @@ Each feature has an option that selects the version of the tool it installs. Lea
 
 - A Debian or Ubuntu based image. The install scripts use `apt-get` to fetch missing prerequisites.
 - Network access during the image build, because the tools are downloaded from their upstream sites.
-- For the `node` feature, an x86_64 or arm64 machine. See [Troubleshooting](troubleshooting.md) if a build fails.
+- An x86_64 or arm64 machine. See [Troubleshooting](troubleshooting.md) if a build fails.
 
 The features are tested against `debian:13`, `ubuntu:26.04` and `mcr.microsoft.com/devcontainers/base:ubuntu`.
 
