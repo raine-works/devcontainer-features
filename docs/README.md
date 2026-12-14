@@ -5,7 +5,7 @@ Small, dependable Dev Container Features that install Bun, Deno and Node.js (wit
 | Guide | What it covers |
 | :--- | :--- |
 | [Getting started](getting-started.md) | Adding the features from GHCR to `devcontainer.json`, version tags and requirements |
-| [Checksums and verification](checksums.md) | What each feature verifies, and what it leaves to the upstream installer |
+| [Checksums and verification](checksums.md) | What each feature verifies, and against which published checksums |
 | [Troubleshooting](troubleshooting.md) | Failed builds, unsupported images and architectures, version errors |
 | [Development](development.md) | Repository layout, running the tests, CI and releasing |
 

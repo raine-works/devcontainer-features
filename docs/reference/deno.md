@@ -17,14 +17,16 @@ Give `version` a bare `X.Y.Z` version number. The script adds the `v` release-ta
 ## What the feature does
 
 1. Checks that `version` is `latest` or a bare `X.Y.Z` release, and stops the build otherwise.
-2. Installs `curl` and `unzip` with `apt-get` if either is missing. Nothing is installed when both are already there.
-3. Sets `DENO_INSTALL=/usr/local` so the binary lands in `/usr/local/bin`, on `PATH` for all users.
-4. Runs Deno’s own installer from `https://deno.land/install.sh`, passing the tag in its `deno_version` variable when `version` is not `latest`.
+2. Maps the machine architecture (`x86_64` to `x86_64-unknown-linux-gnu`, `aarch64` to `aarch64-unknown-linux-gnu`). Any other architecture stops the build with `Unsupported architecture: <arch>`, before anything is installed or downloaded.
+3. Installs `curl` and `unzip` with `apt-get` if either is missing. Nothing is installed when both are already there.
+4. Resolves `latest` to the newest release’s exact version (from the GitHub `releases/latest` redirect).
+5. Downloads `deno-<target>.zip` and the `deno-<target>.zip.sha256sum` beside it from the `v<version>` release on GitHub (`denoland/deno`), and checks the archive’s SHA-256 with `sha256sum -c`.
+6. Installs the `deno` binary to `/usr/local/bin`, on `PATH` for all users.
 
 ## Verification
 
-This feature does not verify a checksum itself. It trusts the upstream installer, downloaded over HTTPS. See [Checksums and verification](../checksums.md).
+The feature checks the archive against the release’s published `.sha256sum` file before extracting it. A release that doesn’t publish one fails the build. See [Checksums and verification](../checksums.md).
 
 ## Requirements
 
-A Debian or Ubuntu based image. The script does not check the CPU architecture; it leaves that to the upstream installer.
+A Debian or Ubuntu based image on x86_64 or aarch64 (arm64).

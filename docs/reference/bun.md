@@ -17,14 +17,16 @@ Give `version` a bare `X.Y.Z` version number. The script adds the `bun-v` releas
 ## What the feature does
 
 1. Checks that `version` is `latest` or a bare `X.Y.Z` release, and stops the build otherwise.
-2. Installs `curl` and `unzip` with `apt-get` if either is missing. Nothing is installed when both are already there.
-3. Sets `BUN_INSTALL=/usr/local` so the binary lands in `/usr/local/bin`, on `PATH` for all users.
-4. Runs Bun’s own installer from `https://bun.sh/install`, with the release tag as its argument when `version` is not `latest`.
+2. Maps the machine architecture (`x86_64` to `x64`, `aarch64` to `aarch64`). Any other architecture stops the build with `Unsupported architecture: <arch>`, before anything is installed or downloaded. On an x86_64 CPU without AVX2 it uses Bun’s `x64-baseline` build, as Bun’s own installer does.
+3. Installs `curl` and `unzip` with `apt-get` if either is missing. Nothing is installed when both are already there.
+4. Resolves `latest` to the newest release’s exact version (from the GitHub `releases/latest` redirect).
+5. Downloads `bun-linux-<arch>.zip` and `SHASUMS256.txt` from the `bun-v<version>` release on GitHub (`oven-sh/bun`), and checks the archive’s SHA-256 with `sha256sum -c`.
+6. Installs the `bun` binary to `/usr/local/bin`, on `PATH` for all users, with a `bunx` symlink beside it.
 
 ## Verification
 
-This feature does not verify a checksum itself. It trusts the upstream installer, downloaded over HTTPS. See [Checksums and verification](../checksums.md).
+The feature checks the archive against the release’s published `SHASUMS256.txt` before extracting it. See [Checksums and verification](../checksums.md).
 
 ## Requirements
 
-A Debian or Ubuntu based image. The script does not check the CPU architecture; it leaves that to the upstream installer.
+A Debian or Ubuntu based image on x86_64 or aarch64 (arm64).
