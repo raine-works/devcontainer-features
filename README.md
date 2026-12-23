@@ -43,7 +43,9 @@ src/<feature>/install.sh                  Install script (runs as root at build 
 src/<feature>/NOTES.md                    Hand-written notes appended to the generated README
 test/<feature>/scenarios.json             Scenario tests (pinned versions, base images)
 test/<feature>/*.sh                       Assertions run inside each scenario
-.github/workflows/                        Validate, test, and release pipelines
+test/*.sh                                 Failure tests that run an install script directly
+.github/workflows/                        Validate, version bump, test and release pipelines
+.github/scripts/                          Scripts the workflows run
 ```
 
 Per-feature `README.md` files are generated from `devcontainer-feature.json` on release. Edit `NOTES.md` instead of the README.
