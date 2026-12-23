@@ -1,7 +1,7 @@
 ## Notes
 
 - Installs Node.js from the official nodejs.org binary tarball into `/usr/local`, verified against the published SHA-256 checksum, then installs the requested package managers globally with `npm`.
-- Requires a Debian/Ubuntu based image on x86_64 or arm64 (`apt-get` fetches `curl`, `xz-utils` and `ca-certificates` when missing).
+- Requires a Debian/Ubuntu based image on x86_64 or arm64 (`apt-get` fetches `curl`, `xz-utils`, `ca-certificates` and `libatomic1` when missing).
 - `nodeVersion` accepts `lts` (default), `latest`, a major such as `22`, or an exact version such as `22.11.0`.
 - npm is always installed (it ships with Node.js). Use the `pnpm`, `yarn` and `bun` options for the rest. Each accepts `none` (skip), `latest`, or a version such as `10.4.1`. `pnpm` defaults to `latest`; `yarn` and `bun` default to `none`.
 - **Yarn:** `yarn` accepts `latest` (or `berry`) for modern Yarn, `classic` for Yarn 1.x, or a version. Versions 1.x use Yarn Classic; 2 and newer use `@yarnpkg/cli-dist`.
