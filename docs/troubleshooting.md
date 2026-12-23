@@ -40,7 +40,7 @@ For Bun, Deno and an exact Node.js version, a version that does not exist makes 
 
 ## `Could not resolve the latest Bun version` / `Deno version`
 
-The GitHub `releases/latest` redirect didn’t lead to a release tag, for example because GitHub was unreachable or rate limited the request. Retry the build, or pin an exact `version`.
+The GitHub `releases/latest` redirect didn’t lead to a release tag. Retry the build, or pin an exact `version`. When GitHub is unreachable or refuses the request, the build stops on curl’s own error instead (`curl: (6) …`, `curl: (22) …`); the same applies.
 
 ## `pnpm add -g` fails
 
