@@ -21,7 +21,7 @@ Install the Deno JavaScript runtime.
 
 - Installs Deno to `/usr/local/bin`, so it is on `PATH` for all users.
 - Requires a Debian/Ubuntu based image (`apt-get` is used to fetch `curl` and `unzip` when missing).
-- `version` takes a bare version such as `1.2.0`; the release-tag prefix is added for you.
+- `version` takes a bare version such as `2.1.7`; the release-tag prefix is added for you.
 
 ## Support
 
